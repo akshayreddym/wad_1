@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopEasy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">ShopEasy</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="nav-link" onclick="showPage('catalog')">Catalog</a>
+      <a href="#" class="nav-link" onclick="showPage('cart')">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="#" class="nav-link" id="authLink" onclick="showPage('login')">Login</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <!-- LOGIN PAGE -->
+  <div class="page" id="loginPage">
+    <div class="auth-container">
+      <h2>Login</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="Enter email" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="#" onclick="showPage('register')">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div class="page" id="registerPage">
+    <div class="auth-container">
+      <h2>Register</h2>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="Enter email" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Create password" required />
+        </div>
+        <button type="submit" class="btn">Register</button>
+      </form>
+      <p class="auth-switch">
+        Already have an account?
+        <a href="#" onclick="showPage('login')">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- CATALOG PAGE -->
+  <div class="page" id="catalogPage">
+    <div class="catalog-header">
+      <h2>Our Products</h2>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+
+  <!-- CART PAGE -->
+  <div class="page" id="cartPage">
+    <div class="cart-container">
+      <h2>Your Cart</h2>
+      <div id="cartItems">
+        <!-- Cart items injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
